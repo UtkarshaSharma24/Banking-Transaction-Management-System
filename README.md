@@ -1,6 +1,6 @@
 # Banking & Transaction Management System
 
-A console-based Banking Management System developed using Core Java, Object-Oriented Programming, JDBC, and MySQL. The application allows customers to manage their bank accounts and perform transactions securely, while administrators can monitor and manage customer accounts.
+A console-based Banking & Transaction Management System developed using Core Java, Object-Oriented Programming, JDBC, and MySQL. The application allows customers to manage their bank accounts and perform transactions, while administrators can monitor and manage customer accounts.
 
 ## Features
 
@@ -43,11 +43,13 @@ Banking-Transaction-Management-System/
 │   ├── BankingService.java
 │   └── DBConnection.java
 │
+├── database/
+│   └── SQL schema file
+│
 ├── lib/
 │   └── mysql-connector-j.jar
 │
-├── out/
-│
+├── .gitignore
 └── README.md
 ```
 
@@ -55,9 +57,20 @@ Banking-Transaction-Management-System/
 
 1. Install MySQL Server and MySQL Workbench.
 2. Create a database named `banking_system`.
-3. Create the required tables: `accounts`, `transactions`, and `admins`.
-4. Configure your MySQL username and password in `DBConnection.java`.
-5. Run the SQL schema provided in the project.
+3. Run the SQL schema provided in the `database/` directory to create the required tables:
+   - `accounts`
+   - `transactions`
+   - `admins`
+4. Configure your MySQL credentials using environment variables.
+
+### Configure Environment Variables (Windows PowerShell)
+
+```powershell
+$env:DB_USER="root"
+$env:DB_PASSWORD="your_mysql_password"
+```
+
+Make sure to replace `your_mysql_password` with your actual MySQL password.
 
 ## How to Run
 
@@ -75,10 +88,11 @@ java -cp "out;lib/*" Main
 
 ## Security and Validation
 
-- PINs are stored as salted PBKDF2 hashes instead of plain text.
+- PINs are stored as salted PBKDF2WithHmacSHA256 hashes instead of plain text.
 - PreparedStatement is used for database queries.
-- Database transactions use commit and rollback for transaction operations.
+- Database transactions use commit and rollback for deposit, withdrawal, and fund transfer operations.
 - Customer PIN validation is performed during login and PIN changes.
+- Account status is checked before allowing financial transactions.
 
 ## Learning Outcomes
 
